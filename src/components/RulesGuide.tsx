@@ -13,7 +13,7 @@ export const RulesGuide: React.FC = () => {
           HOW TO PLAY
         </h2>
         <div className="mt-1 text-sm text-gray-600 font-bold">
-          遊戲規則 · 狗屋物理角度 · 漫畫連擊升調機制
+          遊戲規則 · 屋頂物理角度 · 漫畫連擊升調機制
         </div>
       </div>
 
@@ -22,10 +22,10 @@ export const RulesGuide: React.FC = () => {
         <div className="p-5 bg-white border-3 border-black rounded-xl shadow-[4px_4px_0px_#111]">
           <h3 className="text-base font-black text-gray-900 mb-2 flex items-center gap-2">
             <span className="w-6 h-6 rounded bg-[#E53935] text-white flex items-center justify-center text-xs font-mono">1</span>
-            狗屋斜面反射物理機制 (Roof Angle Physics)
+            屋頂斜面反射物理機制 (Roof Angle Physics)
           </h3>
           <p className="text-xs text-gray-700 leading-relaxed">
-            小獵犬的紅色狗屋屋頂並非死板的水平直線，而是採用經典斜面造型。當棒球擊中<strong>狗屋正中心</strong>時，球體將以垂直角度筆直向上反彈；擊中<strong>左右斜面兩側邊緣</strong>時，球體則會呈現大角度（最高約 75 度）的高速斜彈，藉此瞄準難以觸及的側邊與頂部磚塊！
+            綿綿的藍色穀倉屋頂並非死板的水平直線，而是採用經典斜面造型。當棒球擊中<strong>屋頂正中心</strong>時，球體將以垂直角度筆直向上反彈；擊中<strong>左右斜面兩側邊緣</strong>時，球體則會呈現大角度（最高約 75 度）的高速斜彈，藉此瞄準難以觸及的側邊與頂部磚塊！
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export const RulesGuide: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3 text-xs">
             <div className="p-3 bg-gray-50 border-2 border-black rounded-lg">
               <div className="font-black text-gray-900 mb-1">🖱️ 電腦滑鼠</div>
-              <div className="text-gray-600">在畫布上左右平移游標，狗屋將精準即時跟隨游標水平位置。</div>
+              <div className="text-gray-600">在畫布上左右平移游標，屋頂將精準即時跟隨游標水平位置。</div>
             </div>
             <div className="p-3 bg-gray-50 border-2 border-black rounded-lg">
               <div className="font-black text-gray-900 mb-1">⌨️ 鍵盤按鍵</div>

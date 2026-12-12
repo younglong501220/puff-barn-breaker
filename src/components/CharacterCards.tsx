@@ -18,54 +18,54 @@ interface Character {
 
 const CHARACTERS: Character[] = [
   {
-    name: 'Snoopy (史努比)',
-    comicRole: '小獵犬主角 · 狗屋守護者',
-    colorName: '經典狗屋紅',
+    name: '綿綿 (Puff)',
+    comicRole: '棉花小羊 · 穀倉屋頂守護者',
+    colorName: '番茄紅',
     colorHex: '#E74C3C',
     points: 40,
-    description: '喜愛躺在紅色狗屋頂上沉思、寫小說或幻想自己是一戰王牌飛行員。在遊戲中為最上層的招牌紅磚塊，分數最高。',
-    quote: '「爬得越高，狗屋上的視野越開闊！」',
-    icon: '🐾',
+    description: '最愛趴在藍色穀倉屋頂上打瞌睡，被球彈到時會嚇得睜大眼睛。最上層的番茄紅磚塊分數最高。',
+    quote: '「讓我再睡五分鐘……球來了？我接！」',
+    icon: '🐑',
   },
   {
-    name: 'Woodstock (糊塗塌客)',
-    comicRole: '飛行夥伴 · 秘書小鳥',
-    colorName: '羽毛金黃',
+    name: '啾啾 (Chip)',
+    comicRole: '麻雀信差 · 農場報信員',
+    colorName: '乾草金黃',
     colorHex: '#F1C40F',
     points: 30,
-    description: '史努比最忠實的知己與好哥們，常常倒著飛或在空中翻滾。擊碎黃色磚塊有高機率掉落珍貴的輔助道具。',
-    quote: '「！！！？！！（嘰嘰喳喳翻跟斗）」',
-    icon: '🐥',
+    description: '綿綿的好朋友，每天在屋頂和稻草堆之間飛來飛去送消息。擊碎乾草黃磚塊有高機率掉落輔助道具。',
+    quote: '「啾啾！啾！（翻譯：快看那邊有道具！）」',
+    icon: '🐦',
   },
   {
-    name: 'Lucy (露西)',
-    comicRole: '心理諮商師 · 棒球外野手',
-    colorName: '自信水藍',
+    name: '莓果 (Berry)',
+    comicRole: '小刺蝟 · 藍莓園園長',
+    colorName: '藍莓紫藍',
     colorHex: '#3498DB',
     points: 20,
-    description: '收費5分錢的露天精神諮商攤位老闆，常抽走查理布朗想踢的橄欖球。藍色磚塊穩固排列於中段防線。',
-    quote: '「人生就像打棒球，隨時準備接球吧！」',
-    icon: '🧢',
+    description: '背上總是沾著幾顆藍莓的刺蝟，做事一絲不苟。藍莓磚塊穩穩排在中段防線。',
+    quote: '「一顆一顆慢慢摘，磚塊也要一塊一塊打。」',
+    icon: '🫐',
   },
   {
-    name: 'Linus (萊納斯)',
-    comicRole: '哲學家 · 毛毯守護者',
-    colorName: '安全感薄荷綠',
+    name: '葉葉 (Clover)',
+    comicRole: '小烏龜 · 三葉草收藏家',
+    colorName: '三葉草綠',
     colorHex: '#2ECC71',
     points: 10,
-    description: '總是緊抓藍綠色毛毯與吸大拇指的小哲學家，期待著「南瓜大王」的降臨。作為最基礎平易近人的前線磚塊。',
-    quote: '「只要抱緊這條毛毯，沒有擋不下來的球。」',
-    icon: '🧣',
+    description: '慢吞吞但很有耐心的小烏龜，殼上貼著一片幸運草。三葉草磚塊是最基礎的前線磚塊。',
+    quote: '「慢慢來，比較快。」',
+    icon: '🍀',
   },
   {
-    name: 'Charlie Brown (查理·布朗)',
-    comicRole: '棒球隊經理 · 永遠的圓頭小子',
-    colorName: '招牌鋸齒橘黃',
+    name: '南瓜婆婆 (Granny Pumpkin)',
+    comicRole: '老母雞 · 格紋圍巾手作家',
+    colorName: '南瓜格紋橘',
     colorHex: '#E67E22',
-    points: 60,
-    description: '永不放棄的棒球隊投手，身上穿著經典黑色鋸齒條紋黃衣服。他的特製磚塊需要擊中 2 次才會破碎！',
-    quote: '「Good Grief! 這次我一定能投出好球！」',
-    icon: '⚾',
+    points: 50,
+    description: '圍著自己織的橘色格紋圍巾，是農場最有威嚴的長輩。她的格紋磚塊特別結實，要擊中 2 次才會破碎！',
+    quote: '「年輕人，球要接穩一點喔！」',
+    icon: '🐔',
   },
 ];
 
@@ -74,10 +74,10 @@ export const CharacterCards: React.FC = () => {
     <div className="w-full max-w-4xl mx-auto py-6 px-4">
       <div className="text-center mb-8">
         <h2 className="text-3xl sm:text-4xl font-black text-gray-900 font-['Bangers'] tracking-wide">
-          COMIC STRIP CAST
+          FARM FRIENDS
         </h2>
         <div className="mt-1 text-sm text-gray-600 font-bold">
-          經典花生漫畫角色 · 磚塊分數與設定
+          綿綿農場的夥伴們 · 磚塊分數與設定
         </div>
       </div>
 

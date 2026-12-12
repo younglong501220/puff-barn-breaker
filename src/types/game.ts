@@ -94,5 +94,5 @@ export interface GameSettings {
   soundEnabled: boolean;
   speedMode: 'CASUAL' | 'NORMAL' | 'SPEEDY';
   controlMode: 'AUTO' | 'MOUSE' | 'KEYBOARD' | 'TOUCH';
-  snoopyCheer: boolean;
+  sheepCheer: boolean;
 }

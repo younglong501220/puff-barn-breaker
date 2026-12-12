@@ -21,7 +21,7 @@ export default function App() {
   const [round, setRound] = useState<number>(1);
   const [highScore, setHighScore] = useState<number>(() => {
     try {
-      const saved = localStorage.getItem('beagle_breaker_highscore');
+      const saved = (localStorage.getItem('puff_barn_highscore') ?? localStorage.getItem('beagle_breaker_highscore'));
       return saved ? parseInt(saved, 10) || 0 : 0;
     } catch {
       return 0;
@@ -35,14 +35,14 @@ export default function App() {
     soundEnabled: true,
     speedMode: 'NORMAL',
     controlMode: 'AUTO',
-    snoopyCheer: true,
+    sheepCheer: true,
   });
 
   // Handle high score persistence
   const handleHighScoreChange = useCallback((newHigh: number) => {
     setHighScore(newHigh);
     try {
-      localStorage.setItem('beagle_breaker_highscore', newHigh.toString());
+      localStorage.setItem('puff_barn_highscore', newHigh.toString());
     } catch {
       // Storage unavailable
     }
@@ -148,7 +148,7 @@ export default function App() {
 
       {/* Quiet Comic Footer */}
       <footer className="w-full max-w-5xl mx-auto py-3 px-4 text-center border-t-2 border-black/10 text-xs text-gray-500 font-bold">
-        <span>小獵犬打磚塊 Beagle Brick Breaker</span>
+        <span>綿綿穀倉打磚塊 Puff's Barn Breaker</span>
         <span aria-hidden="true" className="mx-2">·</span>
         <span>美式經典黑白漫畫復古風格</span>
         <span aria-hidden="true" className="mx-2">·</span>

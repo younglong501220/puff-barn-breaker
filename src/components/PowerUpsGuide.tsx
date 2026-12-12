@@ -16,15 +16,15 @@ interface PowerUpDoc {
 
 const POWERUPS: PowerUpDoc[] = [
   {
-    name: '加寬狗屋 (Bone Expansion)',
-    icon: '🦴',
+    name: '加寬屋頂 (Roof Expansion)',
+    icon: '🏠',
     color: '#E74C3C',
     duration: '12 秒',
-    summary: '狗屋屋頂橫向延伸 +35% 寬度，極大降低漏球機率。',
-    tip: '狗屋變寬後兩端斜率更大，更容易反彈出大角度斜射球！',
+    summary: '穀倉屋頂橫向延伸 +35% 寬度，極大降低漏球機率。',
+    tip: '屋頂變寬後兩端斜率更大，更容易反彈出大角度斜射球！',
   },
   {
-    name: '多重棒球 (Charlie’s Triple Baseballs)',
+    name: '多重棒球 (Triple Baseballs)',
     icon: '⚾',
     color: '#3498DB',
     duration: '即時生效',
@@ -32,15 +32,15 @@ const POWERUPS: PowerUpDoc[] = [
     tip: '多顆球在場上時，只要保住任意一顆球，遊戲就不會失敗。',
   },
   {
-    name: '貫穿黃金球 (Woodstock Pierce)',
+    name: '貫穿黃金球 (Golden Pierce)',
     icon: '⚡',
     color: '#F1C40F',
     duration: '12 秒',
-    summary: '棒球被糊塗塌客的黃金光芒包覆，直接穿透所觸碰的磚塊。',
+    summary: '棒球被啾啾銜來的黃金麥穗光芒包覆，直接穿透所觸碰的磚塊。',
     tip: '直線貫穿整排磚塊的最佳神器，特別適合突破厚重紅磚陣容！',
   },
   {
-    name: '圍欄守護 (Doghouse Picket Fence)',
+    name: '圍欄守護 (Farm Picket Fence)',
     icon: '🛡️',
     color: '#2ECC71',
     duration: '1 次阻擋',
@@ -56,12 +56,12 @@ const POWERUPS: PowerUpDoc[] = [
     tip: '在高難度或高速關卡中，能讓你的反應時間更加從容。',
   },
   {
-    name: '額外生命 (Beagle Heart)',
+    name: '額外生命 (Woolly Heart)',
     icon: '❤️',
     color: '#E91E63',
     duration: '即時獲得',
     summary: '直接增加 1 點生命值（最高可累積至 5 點生命）。',
-    tip: '右上角的黑色狗耳朵圖示會隨之增加一隻耳朵！',
+    tip: '右上角的小羊頭圖示會隨之多一隻！',
   },
 ];
 
@@ -73,7 +73,7 @@ export const PowerUpsGuide: React.FC = () => {
           SPECIAL POWER-UPS
         </h2>
         <div className="mt-1 text-sm text-gray-600 font-bold">
-          擊碎特殊磚塊隨機掉落 · 用狗屋擋板接住道具
+          擊碎特殊磚塊隨機掉落 · 用屋頂擋板接住道具
         </div>
       </div>
 

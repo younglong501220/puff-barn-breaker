@@ -65,7 +65,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   const floatingTextsRef = useRef<FloatingText[]>([]);
   const comboRef = useRef<number>(0);
   const comboTimerRef = useRef<number>(0);
-  const snoopyBounceRef = useRef<number>(0);
+  const sheepBounceRef = useRef<number>(0);
   const shieldActiveRef = useRef<boolean>(false);
   const leftPressedRef = useRef<boolean>(false);
   const rightPressedRef = useRef<boolean>(false);
@@ -125,7 +125,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   // Drop a power-up capsule from a destroyed brick
   const spawnPowerUp = useCallback((x: number, y: number, type?: PowerUpType) => {
     const types: { type: PowerUpType; icon: string; color: string }[] = [
-      { type: 'WIDE_PADDLE', icon: '🦴', color: '#E74C3C' },
+      { type: 'WIDE_PADDLE', icon: '🏠', color: '#E74C3C' },
       { type: 'MULTI_BALL', icon: '⚾', color: '#3498DB' },
       { type: 'PIERCE_BALL', icon: '⚡', color: '#F1C40F' },
       { type: 'SHIELD', icon: '🛡️', color: '#2ECC71' },
@@ -161,11 +161,11 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     const brickOffsetLeft = (CANVAS_WIDTH - (brickCols * brickWidth + (brickCols - 1) * brickPadding)) / 2;
 
     const rowThemes = [
-      { color: '#E74C3C', score: 40, name: 'Snoopy Red' },
-      { color: '#F1C40F', score: 30, name: 'Woodstock Yellow' },
-      { color: '#3498DB', score: 20, name: 'Lucy Blue' },
-      { color: '#2ECC71', score: 10, name: 'Linus Green' },
-      { color: '#E67E22', score: 50, name: 'Charlie Zig-Zag' },
+      { color: '#E74C3C', score: 40, name: 'Tomato Red' },
+      { color: '#F1C40F', score: 30, name: 'Hay Yellow' },
+      { color: '#3498DB', score: 20, name: 'Berry Blue' },
+      { color: '#2ECC71', score: 10, name: 'Clover Green' },
+      { color: '#E67E22', score: 50, name: 'Pumpkin Plaid' },
       { color: '#9B59B6', score: 60, name: 'Peppermint Purple' },
     ];
 
@@ -431,8 +431,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         }
       });
 
-      // 5. Draw Paddle (Snoopy's Iconic Red Doghouse with sleeping Snoopy)
-      drawRedDoghousePaddle(ctx, paddleRef.current, snoopyBounceRef.current);
+      // 5. Draw paddle (barn roof with Puff the sheep)
+      drawBarnRoofPaddle(ctx, paddleRef.current, sheepBounceRef.current);
 
       // 6. Draw Baseball Balls
       ballsRef.current.forEach((ball) => {
@@ -450,9 +450,9 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         updatePhysics();
       }
 
-      // Snoopy bounce decay
-      if (snoopyBounceRef.current > 0) {
-        snoopyBounceRef.current = Math.max(0, snoopyBounceRef.current - 0.4);
+      // Sheep bounce decay
+      if (sheepBounceRef.current > 0) {
+        sheepBounceRef.current = Math.max(0, sheepBounceRef.current - 0.4);
       }
 
       // Combo timer decay
@@ -547,7 +547,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           ball.y = p.y - ball.radius;
 
           soundEngine.playPaddleHit(hitPoint);
-          snoopyBounceRef.current = 8; // Snoopy bounce animation
+          sheepBounceRef.current = 8; // Sheep bounce animation
 
           // Comic hit text if clean center catch
           if (Math.abs(hitPoint) < 0.2) {
@@ -724,14 +724,14 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
               ⚾
             </div>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#E53935] drop-shadow-[2px_2px_0px_#111] font-['Bangers'] mb-1">
-              BEAGLE BREAKER
+              BARN BREAKER
             </h2>
             <div className="text-sm font-bold text-gray-800 tracking-wide mb-3">
-              小獵犬打磚塊 · 守護紅色狗屋
+              綿綿穀倉打磚塊 · 守護藍色穀倉屋頂
             </div>
             <div className="p-3 bg-amber-50 border-2 border-black rounded-lg text-xs text-gray-700 max-w-[280px] shadow-[2px_2px_0px_#111] space-y-1 mb-4 text-left">
               <div>🎯 <strong>操作</strong>：滑鼠、鍵盤左右鍵 或 手指滑動</div>
-              <div>🦴 <strong>道具</strong>：接住掉落的骨頭、三連球與護盾</div>
+              <div>🏠 <strong>道具</strong>：接住掉落的加寬屋頂、三連球與護盾</div>
               <div>🔥 <strong>連擊</strong>：連續擊碎磚塊激發升調漫畫音效！</div>
             </div>
             <button
@@ -755,7 +755,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
             <h2 className="text-4xl font-black tracking-tight text-[#2ECC71] drop-shadow-[2px_2px_0px_#111] font-['Bangers'] mb-1">
               ROUND {round} CLEAR!
             </h2>
-            <p className="text-sm font-bold text-gray-800 mb-2">史努比高興得手舞足蹈！</p>
+            <p className="text-sm font-bold text-gray-800 mb-2">綿綿高興得在屋頂上翻滾！</p>
             <div className="bg-emerald-50 border-2 border-black rounded-lg p-3 w-64 mb-4 shadow-[2px_2px_0px_#111]">
               <div className="flex justify-between text-xs font-bold text-gray-700">
                 <span>目前得分</span>
@@ -813,7 +813,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           >
             <div className="bg-white p-6 rounded-xl border-4 border-black shadow-[6px_6px_0px_#111] max-w-[280px]">
               <h2 className="text-3xl font-black text-[#111] font-['Bangers'] mb-2">GAME PAUSED</h2>
-              <p className="text-xs font-bold text-gray-600 mb-4">小獵犬正在狗屋上伸懶腰...</p>
+              <p className="text-xs font-bold text-gray-600 mb-4">綿綿正在穀倉屋頂上伸懶腰...</p>
               <button
                 onClick={(e) => {
                   e.stopPropagation();
@@ -830,7 +830,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
       {/* Comic Instructions HUD subtitle */}
       <div className="mt-2 text-xs text-gray-600 font-bold text-center tracking-tight">
-        滑鼠移動 · 鍵盤左右鍵 / A、D · 手指滑動控制狗屋
+        滑鼠移動 · 鍵盤左右鍵 / A、D · 手指滑動控制屋頂
       </div>
     </div>
   );
@@ -838,13 +838,13 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
 // --- Helper Canvas Drawing Functions ---
 
-// 1. Draw Charlie Brown's Baseball
+// 1. Draw the baseball
 function drawBaseball(ctx: CanvasRenderingContext2D, ball: Ball) {
   ctx.save();
   ctx.translate(ball.x, ball.y);
   ctx.rotate(ball.rotation);
 
-  // Piercing Woodstock flame glow if active
+  // Piercing golden glow if active
   if (ball.isPiercing) {
     ctx.beginPath();
     ctx.arc(0, 0, ball.radius + 4, 0, Math.PI * 2);
@@ -884,8 +884,8 @@ function drawBaseball(ctx: CanvasRenderingContext2D, ball: Ball) {
   ctx.restore();
 }
 
-// 2. Draw Snoopy's Iconic Red Doghouse Roof Paddle
-function drawRedDoghousePaddle(ctx: CanvasRenderingContext2D, p: Paddle, bounce: number = 0) {
+// 2. Draw the blue barn-roof paddle with Puff the sheep napping on top
+function drawBarnRoofPaddle(ctx: CanvasRenderingContext2D, p: Paddle, bounce: number = 0) {
   ctx.save();
   const x = p.x;
   const y = p.y;
@@ -893,205 +893,114 @@ function drawRedDoghousePaddle(ctx: CanvasRenderingContext2D, p: Paddle, bounce:
   const h = p.height;
   const roofOverhang = 8;
 
-  // Trapezoid Doghouse Gable Roof
+  // Trapezoid barn roof
   ctx.beginPath();
   ctx.moveTo(x - roofOverhang, y + h);
   ctx.lineTo(x + w + roofOverhang, y + h);
   ctx.lineTo(x + w - 4, y);
   ctx.lineTo(x + 4, y);
   ctx.closePath();
-
-  ctx.fillStyle = '#E53935'; // Signature Beagle Red
+  ctx.fillStyle = '#3B82C4';
   ctx.fill();
   ctx.lineWidth = 3;
   ctx.strokeStyle = '#111111';
   ctx.stroke();
 
-  // Roof ridge highlight
-  ctx.beginPath();
-  ctx.moveTo(x + 5, y + 4);
-  ctx.lineTo(x + w - 5, y + 4);
+  // Shingle rows
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
   ctx.lineWidth = 2;
-  ctx.strokeStyle = '#FFA4A2';
-  ctx.stroke();
-
-  // Center timber seam
-  ctx.beginPath();
-  ctx.moveTo(x + w / 2, y + 2);
-  ctx.lineTo(x + w / 2, y + h);
+  for (let i = 1; i < 3; i++) {
+    const yy = y + (h * i) / 3;
+    ctx.beginPath();
+    ctx.moveTo(x + 2 - (roofOverhang * i) / 3, yy);
+    ctx.lineTo(x + w - 2 + (roofOverhang * i) / 3, yy);
+    ctx.stroke();
+  }
+  // Little weather vane
   ctx.strokeStyle = '#111111';
   ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x + w - 14, y);
+  ctx.lineTo(x + w - 14, y - 12);
   ctx.stroke();
+  ctx.fillStyle = '#F1C40F';
+  ctx.beginPath();
+  ctx.moveTo(x + w - 14, y - 12);
+  ctx.lineTo(x + w - 4, y - 9);
+  ctx.lineTo(x + w - 14, y - 6);
+  ctx.closePath();
+  ctx.fill();
 
-  // Cute & Large Snoopy Snoozing / Leaning on the Doghouse Roof!
-  drawSnoopyOnRoof(ctx, x + w / 2, y - bounce, bounce);
-
+  drawSheepOnRoof(ctx, x + w / 2, y - bounce, bounce);
   ctx.restore();
 }
 
-// Cute & Prominent Vector Snoopy on Doghouse Roof
-function drawSnoopyOnRoof(ctx: CanvasRenderingContext2D, cx: number, cy: number, bounce: number = 0) {
+// Puff the cotton-wool sheep napping on the barn roof
+function drawSheepOnRoof(ctx: CanvasRenderingContext2D, cx: number, cy: number, bounce: number = 0) {
   ctx.save();
-  const bounceY = -bounce * 0.9;
-  const earFlap = bounce * 0.09;
-  ctx.translate(cx, cy + bounceY);
+  const by = cy - 12 - bounce * 0.4;
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = '#111111';
 
-  // Snoopy is lying on his back horizontally across the apex of the roof:
-  // Head on the right (facing up/right), feet on the left sticking up
+  // Little black legs tucked under
+  ctx.fillStyle = '#2b2b2b';
+  [-14, -5, 5, 14].forEach((lx) => {
+    ctx.fillRect(cx + lx - 2, by + 8, 4, 6);
+  });
 
-  // 1. Classic Snoopy Round Body
-  ctx.beginPath();
-  ctx.ellipse(-6, -11, 20, 10, 0, 0, Math.PI * 2);
+  // Fluffy cloud-like wool body
   ctx.fillStyle = '#FFFFFF';
-  ctx.fill();
-  ctx.lineWidth = 2.4;
-  ctx.strokeStyle = '#111111';
+  ctx.beginPath();
+  const puffs = [[-16, 0, 9], [-6, -6, 10], [6, -6, 10], [16, 0, 9], [0, 4, 12]];
+  puffs.forEach(([dx, dy, r]) => {
+    ctx.moveTo(cx + dx + r, by + dy);
+    ctx.arc(cx + dx, by + dy, r, 0, Math.PI * 2);
+  });
   ctx.stroke();
-
-  // 2. Black Spot on Snoopy's back / side
-  ctx.beginPath();
-  ctx.ellipse(-11, -9, 6.5, 5, -0.2, 0, Math.PI * 2);
-  ctx.fillStyle = '#111111';
   ctx.fill();
-
-  // 3. Two Paws / Feet sticking up on the left (classic Snoopy feet)
-  // Left foot
-  ctx.beginPath();
-  ctx.ellipse(-23, -17, 5, 8, -0.3, 0, Math.PI * 2);
   ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.ellipse(cx, by, 18, 8, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.lineWidth = 2.2;
-  ctx.strokeStyle = '#111111';
-  ctx.stroke();
-  // Toe divider line
-  ctx.beginPath();
-  ctx.moveTo(-24, -22);
-  ctx.lineTo(-24, -18);
-  ctx.stroke();
 
-  // Right foot (slightly closer)
+  // Dark face resting on the right
+  ctx.fillStyle = '#3d3d3d';
   ctx.beginPath();
-  ctx.ellipse(-16, -19, 5, 8, -0.1, 0, Math.PI * 2);
+  ctx.ellipse(cx + 22, by - 2, 8, 7, 0.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  // Wool tuft on the head
   ctx.fillStyle = '#FFFFFF';
-  ctx.fill();
-  ctx.lineWidth = 2.2;
-  ctx.strokeStyle = '#111111';
-  ctx.stroke();
-  // Toe divider line
   ctx.beginPath();
-  ctx.moveTo(-17, -24);
-  ctx.lineTo(-17, -20);
-  ctx.stroke();
-
-  // 4. Little Black Tail on the far left
-  ctx.beginPath();
-  ctx.ellipse(-27, -6, 5, 2.5, -0.5, 0, Math.PI * 2);
-  ctx.fillStyle = '#111111';
-  ctx.fill();
-
-  // 5. Red Collar
-  ctx.fillStyle = '#E53935';
-  ctx.strokeStyle = '#111111';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.roundRect(8, -17, 6, 11, 2);
+  ctx.arc(cx + 20, by - 9, 4.5, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
-
-  // 6. Classic Schulz Snoopy Head (Large & Expressive)
+  // Sideways ear
+  ctx.fillStyle = '#3d3d3d';
   ctx.beginPath();
-  ctx.moveTo(11, -20);
-  // Crown of head
-  ctx.bezierCurveTo(14, -27, 24, -27, 28, -21);
-  // Top of snout extending forward
-  ctx.bezierCurveTo(32, -21, 39, -19, 39, -13);
-  // Tip of snout & chin
-  ctx.bezierCurveTo(39, -6, 31, -5, 24, -7);
-  // Throat / neck back to collar
-  ctx.bezierCurveTo(19, -8, 14, -10, 11, -13);
-  ctx.closePath();
-  ctx.fillStyle = '#FFFFFF';
+  ctx.ellipse(cx + 15, by - 4, 5, 2.5, -0.5, 0, Math.PI * 2);
   ctx.fill();
-  ctx.lineWidth = 2.4;
-  ctx.strokeStyle = '#111111';
-  ctx.stroke();
-
-  // 7. Large Black Button Nose at the tip of the snout
+  // Eyes: sleepy, or wide open on a bounce
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = 1.6;
   ctx.beginPath();
-  ctx.ellipse(38.5, -15, 4.2, 3.2, 0.1, 0, Math.PI * 2);
-  ctx.fillStyle = '#111111';
-  ctx.fill();
-
-  // 8. Signature Drooping Black Floppy Ear
-  ctx.save();
-  ctx.translate(17, -15);
-  ctx.rotate(0.35 + earFlap);
-  ctx.beginPath();
-  ctx.ellipse(0, 5, 7.5, 14, 0, 0, Math.PI * 2);
-  ctx.fillStyle = '#111111';
-  ctx.fill();
-  ctx.restore();
-
-  // 9. Face Expression (Eyes, Smile)
-  if (bounce > 2) {
-    // Surprised / Awake: wide round eye with pupil
-    ctx.beginPath();
-    ctx.arc(26, -17, 2.5, 0, Math.PI * 2);
-    ctx.fillStyle = '#111111';
+  if (bounce > 1) {
+    ctx.arc(cx + 21, by - 3, 1.6, 0, Math.PI * 2);
+    ctx.arc(cx + 26, by - 2, 1.6, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFFFF';
     ctx.fill();
-    // Surprised eyebrow
-    ctx.beginPath();
-    ctx.arc(26, -21, 2.5, Math.PI * 1.1, Math.PI * 1.9, false);
-    ctx.strokeStyle = '#111111';
-    ctx.lineWidth = 1.8;
-    ctx.stroke();
-    // Open happy mouth
-    ctx.beginPath();
-    ctx.arc(31, -9, 3, Math.PI * 0.1, Math.PI * 0.9, false);
-    ctx.strokeStyle = '#111111';
-    ctx.lineWidth = 1.8;
-    ctx.stroke();
   } else {
-    // Sleeping peacefully: curved arc
-    ctx.beginPath();
-    ctx.arc(25, -15, 3.5, Math.PI * 1.1, Math.PI * 1.9, false);
-    ctx.strokeStyle = '#111111';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    // Smile line at corner of mouth
-    ctx.beginPath();
-    ctx.arc(32, -9, 3.5, Math.PI * 0.2, Math.PI * 0.8, false);
-    ctx.strokeStyle = '#111111';
-    ctx.lineWidth = 1.8;
+    ctx.moveTo(cx + 19, by - 3); ctx.lineTo(cx + 23, by - 3);
+    ctx.moveTo(cx + 24.5, by - 2); ctx.lineTo(cx + 28, by - 2);
     ctx.stroke();
   }
-
-  // 10. Front Paws clasped comfortably over his tummy
-  ctx.beginPath();
-  ctx.ellipse(1, -18, 5, 3.8, 0.2, 0, Math.PI * 2);
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fill();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = '#111111';
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.ellipse(5, -16, 4.8, 3.5, 0.4, 0, Math.PI * 2);
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fill();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = '#111111';
-  ctx.stroke();
-
-  // Subtle comic "Zzz" drifting if calm
-  if (bounce === 0) {
-    ctx.fillStyle = '#888888';
-    ctx.font = 'bold 9px "Comic Sans MS", cursive, sans-serif';
-    ctx.fillText('z', 38, -25);
-    ctx.font = 'bold 11px "Comic Sans MS", cursive, sans-serif';
-    ctx.fillText('Z', 43, -31);
+  // Zzz when sleeping
+  if (bounce <= 1) {
+    ctx.fillStyle = '#3B82C4';
+    ctx.font = 'bold 11px "Patrick Hand", "Comic Sans MS", cursive, sans-serif';
+    ctx.fillText('z', cx + 30, by - 12);
+    ctx.fillText('Z', cx + 36, by - 20);
   }
-
   ctx.restore();
 }
 
@@ -1116,16 +1025,17 @@ function drawBricks(ctx: CanvasRenderingContext2D, bricks: Brick[][]) {
         ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
         ctx.fillRect(b.x + 3, b.y + 3, b.width - 6, 3);
 
-        // Charlie Brown Chevron if zig-zag brick
-        if (b.name === 'Charlie Zig-Zag') {
+        // Plaid pattern on pumpkin-plaid bricks
+        if (b.name === 'Pumpkin Plaid') {
+          ctx.strokeStyle = 'rgba(17, 17, 17, 0.35)';
+          ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.strokeStyle = '#111111';
-          ctx.lineWidth = 2.5;
-          ctx.moveTo(b.x + 4, b.y + b.height / 2);
-          ctx.lineTo(b.x + b.width / 4, b.y + b.height / 2 - 4);
-          ctx.lineTo(b.x + b.width / 2, b.y + b.height / 2 + 4);
-          ctx.lineTo(b.x + (b.width * 3) / 4, b.y + b.height / 2 - 4);
-          ctx.lineTo(b.x + b.width - 4, b.y + b.height / 2);
+          for (let gx = b.x + 8; gx < b.x + b.width; gx += 10) {
+            ctx.moveTo(gx, b.y + 2);
+            ctx.lineTo(gx, b.y + b.height - 2);
+          }
+          ctx.moveTo(b.x + 2, b.y + b.height / 2);
+          ctx.lineTo(b.x + b.width - 2, b.y + b.height / 2);
           ctx.stroke();
         }
 
@@ -1275,12 +1185,12 @@ function updateAndDrawFloatingTexts(ctx: CanvasRenderingContext2D, texts: Floati
   }
 }
 
-// 7. Draw Top HUD (Score, Round, Lives, Combo) with Snoopy & Woodstock illustrations
+// 7. Draw top HUD (score, round, lives, combo) with sheep & sparrow illustrations
 function drawHUD(ctx: CanvasRenderingContext2D, score: number, round: number, lives: number, combo: number) {
   ctx.save();
 
-  // 1. Snoopy illustration next to SCORE
-  drawHUDSnoopy(ctx, 20, 25);
+  // 1. Sheep next to SCORE
+  drawHUDSheep(ctx, 20, 25);
 
   // Score Text
   ctx.fillStyle = '#111111';
@@ -1288,18 +1198,18 @@ function drawHUD(ctx: CanvasRenderingContext2D, score: number, round: number, li
   ctx.textAlign = 'left';
   ctx.fillText(`SCORE: ${score}`, 42, 32);
 
-  // 2. Woodstock illustration next to ROUND
-  drawHUDWoodstock(ctx, CANVAS_WIDTH / 2 - 38, 24);
+  // 2. Sparrow next to ROUND
+  drawHUDSparrow(ctx, CANVAS_WIDTH / 2 - 38, 24);
 
   // Round Text
   ctx.textAlign = 'left';
   ctx.fillText(`ROUND ${round}`, CANVAS_WIDTH / 2 - 16, 32);
 
-  // 3. Lives section with Snoopy head/ear badges
+  // 3. Lives section with sheep badges
   ctx.textAlign = 'right';
   ctx.fillText('LIVES:', CANVAS_WIDTH - 64, 32);
   for (let i = 0; i < lives; i++) {
-    drawBeagleEar(ctx, CANVAS_WIDTH - 48 + i * 16, 26);
+    drawLifeBadge(ctx, CANVAS_WIDTH - 48 + i * 16, 26);
   }
 
   // Combo Streak badge if active
@@ -1321,160 +1231,78 @@ function drawHUD(ctx: CanvasRenderingContext2D, score: number, round: number, li
   ctx.restore();
 }
 
-// Mini Snoopy illustration on the HUD
-function drawHUDSnoopy(ctx: CanvasRenderingContext2D, x: number, y: number) {
+// Mini Puff the sheep on the HUD
+function drawHUDSheep(ctx: CanvasRenderingContext2D, x: number, y: number) {
   ctx.save();
-  ctx.translate(x, y);
-
-  // White Head Profile
-  ctx.beginPath();
-  ctx.moveTo(-9, -4);
-  ctx.bezierCurveTo(-7, -11, 0, -11, 4, -6);
-  ctx.bezierCurveTo(8, -6, 12, -4, 12, 0);
-  ctx.bezierCurveTo(12, 5, 7, 6, 2, 5);
-  ctx.bezierCurveTo(-3, 4, -7, 2, -9, 0);
-  ctx.closePath();
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fill();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = '#111111';
-  ctx.stroke();
-
-  // Red Collar
-  ctx.beginPath();
-  ctx.roundRect(-10, 0, 4, 6, 1.2);
-  ctx.fillStyle = '#E53935';
-  ctx.fill();
-  ctx.lineWidth = 1.4;
-  ctx.stroke();
-
-  // Black Button Nose
-  ctx.beginPath();
-  ctx.ellipse(12, -1, 2.6, 2, 0, 0, Math.PI * 2);
-  ctx.fillStyle = '#111111';
-  ctx.fill();
-
-  // Drooping Black Ear
-  ctx.beginPath();
-  ctx.ellipse(-5, 0, 4, 8, 0.3, 0, Math.PI * 2);
-  ctx.fillStyle = '#111111';
-  ctx.fill();
-
-  // Happy Eye
-  ctx.beginPath();
-  ctx.arc(3, -2, 1.3, 0, Math.PI * 2);
-  ctx.fillStyle = '#111111';
-  ctx.fill();
-
-  // Smile
-  ctx.beginPath();
-  ctx.arc(6, 2, 2.2, Math.PI * 0.1, Math.PI * 0.9, false);
-  ctx.strokeStyle = '#111111';
-  ctx.lineWidth = 1.4;
-  ctx.stroke();
-
-  ctx.restore();
-}
-
-// Mini Woodstock illustration on the HUD
-function drawHUDWoodstock(ctx: CanvasRenderingContext2D, x: number, y: number) {
-  ctx.save();
-  ctx.translate(x, y);
-
-  // Woodstock Yellow Head and Body
-  ctx.fillStyle = '#F1C40F';
   ctx.strokeStyle = '#111111';
   ctx.lineWidth = 1.8;
-
-  // Head
+  ctx.fillStyle = '#FFFFFF';
   ctx.beginPath();
-  ctx.ellipse(0, -3, 5, 4.5, 0, 0, Math.PI * 2);
-  ctx.fill();
+  [[-4, 0, 6], [3, -3, 6], [4, 4, 5], [-3, 5, 5]].forEach(([dx, dy, r]) => {
+    ctx.moveTo(x + dx + r, y + dy);
+    ctx.arc(x + dx, y + dy, r, 0, Math.PI * 2);
+  });
+  ctx.lineWidth = 3;
   ctx.stroke();
-
-  // Woodstock's Trademark Spiky Crest Feathers on top of head
-  ctx.fillStyle = '#F1C40F';
-  ctx.beginPath();
-  ctx.moveTo(-3, -7);
-  ctx.lineTo(-5, -12);
-  ctx.lineTo(-1, -8);
-  ctx.lineTo(1, -13);
-  ctx.lineTo(2, -7);
-  ctx.lineTo(5, -11);
-  ctx.lineTo(4, -5);
-  ctx.closePath();
   ctx.fill();
-  ctx.stroke();
-
-  // Body
+  ctx.fillStyle = '#3d3d3d';
   ctx.beginPath();
-  ctx.ellipse(-3, 4, 6, 5, -0.2, 0, Math.PI * 2);
+  ctx.ellipse(x + 9, y + 1, 4.5, 4, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.stroke();
-
-  // Wing
+  ctx.fillStyle = '#FFFFFF';
   ctx.beginPath();
-  ctx.ellipse(-3, 3, 3.8, 2.6, 0.4, 0, Math.PI * 2);
-  ctx.fillStyle = '#E5B80B';
+  ctx.arc(x + 10.5, y, 0.9, 0, Math.PI * 2);
   ctx.fill();
-  ctx.stroke();
-
-  // Orange Beak
-  ctx.fillStyle = '#E67E22';
-  ctx.beginPath();
-  ctx.moveTo(3, -3);
-  ctx.lineTo(9, -2);
-  ctx.lineTo(3, 0);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-
-  // Eye
-  ctx.fillStyle = '#111111';
-  ctx.beginPath();
-  ctx.arc(1.5, -3, 1.1, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Little Stick Legs
-  ctx.strokeStyle = '#111111';
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.moveTo(-4, 8);
-  ctx.lineTo(-4, 12);
-  ctx.lineTo(-2, 12);
-  ctx.moveTo(-1, 8);
-  ctx.lineTo(-1, 12);
-  ctx.lineTo(1, 12);
-  ctx.stroke();
-
   ctx.restore();
 }
 
-// Draw cute beagle ear silhouette for lives counter
-function drawBeagleEar(ctx: CanvasRenderingContext2D, x: number, y: number) {
+// Mini Chip the sparrow on the HUD
+function drawHUDSparrow(ctx: CanvasRenderingContext2D, x: number, y: number) {
   ctx.save();
-  ctx.translate(x, y);
-
-  // Cute miniature Snoopy head with white face and black ear for life counter
-  ctx.beginPath();
-  ctx.ellipse(0, 0, 5, 4.5, 0, 0, Math.PI * 2);
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fill();
-  ctx.lineWidth = 1.5;
   ctx.strokeStyle = '#111111';
+  ctx.lineWidth = 1.6;
+  ctx.fillStyle = '#B07A4A';
+  ctx.beginPath();
+  ctx.ellipse(x, y, 8, 6, 0, 0, Math.PI * 2);
+  ctx.fill();
   ctx.stroke();
-
-  // Drooping black ear
+  ctx.fillStyle = '#F5E6CF';
   ctx.beginPath();
-  ctx.ellipse(-3, 0, 2.8, 5.5, 0.25, 0, Math.PI * 2);
-  ctx.fillStyle = '#111111';
+  ctx.ellipse(x + 1, y + 2.5, 5, 3, 0, 0, Math.PI * 2);
   ctx.fill();
-
-  // Black nose dot
+  ctx.fillStyle = '#6B4226';
   ctx.beginPath();
-  ctx.arc(4, 0, 1.2, 0, Math.PI * 2);
-  ctx.fillStyle = '#111111';
+  ctx.ellipse(x - 2, y - 1, 5, 2.5, -0.3, 0, Math.PI * 2);
   ctx.fill();
+  ctx.fillStyle = '#E8A33D';
+  ctx.beginPath();
+  ctx.moveTo(x + 7, y - 1); ctx.lineTo(x + 11, y); ctx.lineTo(x + 7, y + 1.5); ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#111111';
+  ctx.beginPath();
+  ctx.arc(x + 4, y - 2, 1.1, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
 
+// Tiny sheep head badge for the lives counter
+function drawLifeBadge(ctx: CanvasRenderingContext2D, x: number, y: number) {
+  ctx.save();
+  ctx.strokeStyle = '#111111';
+  ctx.lineWidth = 1.4;
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.arc(x, y - 4, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#3d3d3d';
+  ctx.beginPath();
+  ctx.ellipse(x, y + 1, 4.5, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.arc(x - 1.6, y, 0.9, 0, Math.PI * 2);
+  ctx.arc(x + 1.6, y, 0.9, 0, Math.PI * 2);
+  ctx.fill();
   ctx.restore();
 }

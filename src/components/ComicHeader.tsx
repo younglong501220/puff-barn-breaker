@@ -29,7 +29,7 @@ export const ComicHeader: React.FC<ComicHeaderProps> = ({
         onClick={() => onTabChange('game')}
         className="text-lg sm:text-xl font-black tracking-tight text-gray-950 font-['Bangers'] hover:text-[#E53935] transition-colors text-left"
       >
-        BEAGLE BRICK BREAKER
+        PUFF'S BARN BREAKER
       </button>
 
       {/* Zone 2: Clean text navigation links, single-line with hover underline */}

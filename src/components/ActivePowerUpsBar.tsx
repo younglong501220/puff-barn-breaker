@@ -11,7 +11,7 @@ interface ActivePowerUpsBarProps {
 }
 
 const POWERUP_METAS: Record<PowerUpType, { label: string; icon: string; color: string }> = {
-  WIDE_PADDLE: { label: '加寬狗屋', icon: '🦴', color: '#E74C3C' },
+  WIDE_PADDLE: { label: '加寬屋頂', icon: '🏠', color: '#E74C3C' },
   MULTI_BALL: { label: '多重棒球', icon: '⚾', color: '#3498DB' },
   PIERCE_BALL: { label: '貫穿黃金球', icon: '⚡', color: '#F1C40F' },
   SHIELD: { label: '圍欄守護', icon: '🛡️', color: '#2ECC71' },
